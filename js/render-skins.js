@@ -1,5 +1,5 @@
 import { checkedCboxStyle, uncheckedCboxStyle, resetAll, revealIfElementMatchesEvent, findSkinByName, getColorList, checkedSkin, uncheckedSkin, getEditionFromTimestamp, showSection, drawSkinBackground, drawSkinBottomBackground, setLightness, missingElementCheck, getCharObject } from "./utils.js"
-import { cropScreenshot } from "./crop-screenshot.js";
+import { cropScreenshot, cropVideoToGif } from "./crop-screenshot.js";
 import { NO_EFFECT_SKINS, RESIZED_EVENT_REPOSITORY, SKIN_ICON_REPOSITORY, SKIN_PORTRAIT_REPOSITORY, CERT_SKINS } from "./constants.js";
 import { viewer } from "./viewer.js";
 
@@ -36,6 +36,16 @@ function renderPlannerSkin(eventSkin, event, data, isMobile = false) {
 
     const template = document.getElementById('planner-skin-template');
     const clone = template.content.cloneNode(true);
+
+    //if (eventSkin.price < 21) {
+        clone.querySelector('video').remove()
+    /*} else {
+        clone.querySelector('video').setAttribute('data-video-src', "static/pramanixtheprerita1-crop.mp4")
+        clone.querySelector('video').classList.add(eventSkin.plannerId)
+                clone.querySelector('video').style.scale = "1"
+        clone.querySelector('video').style.transform = "none"
+        clone.querySelector('video').style.position = "absolute"
+    }*/
 
     const label = clone.querySelector('label')
     label.id = event.code + '-' + eventSkin.plannerId + '-label'
@@ -115,7 +125,8 @@ function renderPlannerSkin(eventSkin, event, data, isMobile = false) {
     // Note: The observer it's the one that sets the .src for the image
     if (!event.nameEnglish.includes("Fashion Review")) {
         clone.querySelector('.skin-portrait').setAttribute('data-plannerid', eventSkin.plannerId)
-        //clone.querySelector('.skin-portrait').classList.add(eventSkin.plannerId)
+       // clone.querySelector('.skin-portrait').classList.add(eventSkin.plannerId)
+
     }
 
     //clone.querySelector('.skin-portrait').classList.add(eventSkin.plannerId)
@@ -133,9 +144,10 @@ function renderPlannerSkin(eventSkin, event, data, isMobile = false) {
         clone.querySelector('.planner-skin-profession').style.top = '0'
     }
 
-    // clone.querySelector('button.skin-crop').onclick = () => {
-    //     cropScreenshot(event.code + '-' + eventSkin.plannerId + '-label', eventSkin.plannerId)
-    // }
+    //  clone.querySelector('button.skin-crop').onclick = () => {
+    //      //cropScreenshot(event.code + '-' + eventSkin.plannerId + '-label', eventSkin.plannerId)
+    //     cropVideoToGif(event.code + '-' + eventSkin.plannerId + '-label', eventSkin.plannerId)
+    //  }
 
     clone.querySelector('button.skin-inspect').onclick = () => {
         showSection('viewer')

@@ -79,7 +79,7 @@ export function galleryLogic(data) {
     // ────────✦───────✦───────✦────────
 
     const priceFilter = document.getElementById('gallery-price-filter')
-    const pricesData = [0, 15, 18, 21, 24, '$30']
+    const pricesData = [0, 15, 18, 21, 24, 27, '$30']
     pricesData.forEach(price => {
         priceFilter.innerHTML += `<option value="${price}">${price}</option>`
     });

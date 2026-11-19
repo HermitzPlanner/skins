@@ -114,3 +114,11 @@ export const FASHION_REVIEWS = [
     { edition: 19, timestamp: 1714032000 },
     { edition: 20, timestamp: 1720497600 },
 ];
+
+export const dynamicSkinsLinks = {
+    viviana2: {
+        standard: "https://youtu.be/wKmANx5grkg",
+        movement1: "https://youtu.be/yie89TxzNp0",
+        movement2: "https://youtu.be/h1w36jUYLyc"
+    }
+}

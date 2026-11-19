@@ -15,12 +15,12 @@ export let lastSection = 'planner'
 console.log("window.innerWidth", window.innerWidth)
 
 export const isMobile = (
-  navigator.userAgentData?.mobile === true
-  || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    navigator.userAgentData?.mobile === true
+    || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
 ) || (
-  window.innerWidth < 800 && 
-  window.innerHeight / window.innerWidth > 1.2  // más alto que ancho
-);
+        window.innerWidth < 800 &&
+        window.innerHeight / window.innerWidth > 1.2  // más alto que ancho
+    );
 
 console.log(isMobile ? "Estás en un móvil" : "Estás en PC o tablet grande");
 
@@ -33,10 +33,10 @@ if (isMobile) {
     document.getElementById("gallery").style.flexDirection = 'column'
 
     document.getElementById("header-summary-button").style.padding = '2px 20px'
-    document.getElementById("header-summary-button").style.height = ("-webkit-fill-available")
+    document.getElementById("header-summary-button").style.height = ("fit-content")
     document.getElementById("header-summary-button").style.alignItems = ("center")
     document.getElementById("header-show-skins-button").style.padding = '2px 20px'
-    document.getElementById("header-show-skins-button").style.height = ("-webkit-fill-available")
+    document.getElementById("header-show-skins-button").style.height = ("fit-content")
     document.getElementById("header-show-skins-button").style.alignItems = ("center")
 
     const galleryHeader = document.querySelector('.gallery-header')
@@ -48,9 +48,9 @@ if (isMobile) {
     const initialRow = document.querySelector('.initial-row')
     initialRow.style.position = 'sticky'
     initialRow.style.zIndex = '2'
-    initialRow.style.top = '0'
+    initialRow.style.top = '-5px'
     initialRow.style.backdropFilter = 'none'
-    initialRow.style.background = '#000000bd'
+    initialRow.style.background = '#000000'
     initialRow.style.borderRadius = '10px'
 
     document.getElementById('initial-primes-text').style.top = '3px'
@@ -95,6 +95,7 @@ showSection("planner");
 
 export const missingAssets = []
 const planBanners = false
+// todo: replace for stopAt
 let stopInFirstElement = false
 
 fetchGameData().then(data => {
@@ -123,7 +124,7 @@ fetchGameData().then(data => {
 
             if (event.interfacePack) renderInterfacePacks(data, event)
             renderSkins(data, event, isMobile)
-            
+
         }
 
         stopInFirstElement = false
@@ -167,9 +168,9 @@ fetchGameData().then(data => {
 
     if (isMobile) {
         Object.assign(meow.style, {
-        "top": "unset",
-        "bottom": "0",
-    })
+            "top": "unset",
+            "bottom": "0",
+        })
     }
 
     document.querySelector('input[name="event"]').parentElement.parentElement.append(meow)
@@ -286,7 +287,7 @@ function eventButtonsLogic() {
         const eventCode = radio.value
 
         const eventName = radio.parentElement.querySelector('.event-name').textContent
-        
+
         const eventNameEnglish = radio.parentElement.querySelector('.event-name-english').textContent
         radio.addEventListener("click", () => {
             document.getElementById("container-of-skins-event-name").textContent = eventNameEnglish
@@ -305,19 +306,19 @@ function eventButtonsLogic() {
             resetAll('.interface-pack')
             revealIfElementMatchesEvent(eventCode)
 
-            const eventBackground = `https://raw.githubusercontent.com/HermitzPlanner/planner-images/main/event-bg/${eventCode}.jpg`
+            //const eventBackground = `https://raw.githubusercontent.com/HermitzPlanner/planner-images/main/event-bg/${eventCode}.jpg`
             const eventImage = `https://raw.githubusercontent.com/HermitzPlanner/planner-images/main/events/${eventCode}.jpg`
 
+            // document.getElementById('planner').style.backgroundImage =
+            //     `linear-gradient(var(--gradient-top-transparent), var(--gradient-bottom-transparent)), url("${eventBackground}")`
+
+            // const img = new Image(); // Create an image object
+            // img.src = eventBackground;
+
+            // img.onerror = () => {
             document.getElementById('planner').style.backgroundImage =
-                `linear-gradient(var(--gradient-top-transparent), var(--gradient-bottom-transparent)), url("${eventBackground}")`
-
-            const img = new Image(); // Create an image object
-            img.src = eventBackground;
-
-            img.onerror = () => {
-                document.getElementById('planner').style.backgroundImage =
-                    `linear-gradient(var(--gradient-top-transparent), var(--gradient-bottom-transparent)), url("${eventImage}")`
-            };
+                `linear-gradient(var(--gradient-top-transparent), var(--gradient-bottom-transparent)), url("${eventImage}")`
+            //};
 
             const container = document.getElementById('container-of-rewards')
             const visibleDivs = container.querySelectorAll('label:not(.hide)').length
@@ -478,7 +479,7 @@ function setupImageObserver() {
 
     const logs = [];
     //logs.push(`.${plannerId}{ scale: 6; transform: translate(-0px, 19px); }`);
-                        //console.log(logs.join('\n'));
+    //console.log(logs.join('\n'));
 
 
     const observer = new IntersectionObserver((entries, observer) => {
@@ -507,11 +508,26 @@ function setupImageObserver() {
                     linkTest.onerror = () => {
                         if (img.classList.contains('gallery-icon')) img.src = "static/img/missing.png"
                     };
+
+
+                    const parentElement = img.parentElement.querySelector('video');
+                    if (parentElement && parentElement.tagName === 'VIDEO') {
+                        const video = parentElement;
+                        // Tu código aquí si es un video
+                        /*
+                        video.src = video.getAttribute("data-video-src")
+                        requestAnimationFrame(() => {
+                            video.play().catch(error => console.log("Playback blocked:", error));
+                        });
+                        console.log("¡El siguiente elemento es un <video>!", video);
+                        */
+                    }
                 } else {
                     console.warn(`Invalid URL in alt text for image: ${img.alt}, ${entry}`);
                     console.warn(img)
                     //img.src = 'assets/yu.png'; // Optional: Set a fallback image
                 }
+
                 observer.unobserve(img); // Stop observing once src is set
             }
         });

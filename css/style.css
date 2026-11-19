@@ -659,6 +659,13 @@ section {
         translate: -3px -5px;
     }
 
+    video {
+        transition: 400ms;
+        zoom: 75%;
+        translate: 20px;
+    }
+
+
     /* .planner-skin-profession {
         animation: lilpop 300ms;
     }
@@ -805,7 +812,7 @@ section {
     background-color: var(--equip-bg);
 } */
 
-#container-of-skins label * {
+#container-of-skins label *:not(video) {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1070,7 +1077,7 @@ section {
 
 #viewer-image,
 #viewer-image-background {
-    /* max-width: 100%; */
+    max-width: 100%;
     height: 100%;
     /* display: none; */
 }
