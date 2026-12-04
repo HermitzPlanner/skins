@@ -115,7 +115,11 @@ function renderPlannerSkin(eventSkin, event, data, isMobile = false) {
 
     //clone.querySelector('.skin-portrait').alt = event.nameEnglish.includes("Fashion Review") ? eventSkin.portraitRepository : eventSkin.newRepo
     if (!isMobile) {
-        clone.querySelector('.skin-portrait').alt = event.nameEnglish.includes("Fashion Review") ? eventSkin.portraitRepository : "https://raw.githubusercontent.com/HermitzPlanner/planner-images/main/cropped-art/crop-" + eventSkin.plannerId + ".jpg"
+        clone.querySelector('.skin-portrait').alt = 
+        event.nameEnglish.includes("Fashion Review") ? 
+        eventSkin.portraitRepository : 
+        //"https://raw.githubusercontent.com/HermitzPlanner/planner-images/main/cropped-art/crop-" + eventSkin.plannerId + ".jpg"
+        `https://raw.githubusercontent.com/HermitzPlanner/planner-images/main/portrait/${eventSkin.plannerId}.png`
 
     } else {
         clone.querySelector('.skin-portrait').alt = eventSkin.iconRepository
@@ -174,7 +178,7 @@ function renderPlannerSkin(eventSkin, event, data, isMobile = false) {
         "plannerId": eventSkin.plannerId
     }
 
-    // missingElementCheck(missingSkin, SKIN_PORTRAIT_REPOSITORY(eventSkin.plannerId))
+     missingElementCheck(missingSkin, `https://raw.githubusercontent.com/HermitzPlanner/planner-images/main/portrait/${eventSkin.plannerId}.png`)
 }
 
 function renderFashionSkins0(data, event) {

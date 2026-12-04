@@ -194,6 +194,54 @@ fetchGameData().then(data => {
         overlay.remove();
     }, 500);
 
+    const container = document.getElementById('container-of-events');
+
+const app = new PIXI.Application({
+    width: container.clientWidth || 50,
+    height: 225,
+    backgroundAlpha: 0,
+});
+
+container.append(app.view);
+
+let skinSpine = null;
+
+const observer = new ResizeObserver(() => {
+    app.renderer.resize(container.clientWidth, 225);
+
+    if (skinSpine) {
+        skinSpine.x = app.screen.width / 2;
+        skinSpine.y = app.screen.height;
+    }
+});
+
+observer.observe(container);
+
+PIXI.Assets.load("static/token_10073_morphs_ghost/token_10073_morphs_ghost.json").then(onAssetsLoaded);
+
+function onAssetsLoaded(skinAsset) {
+    skinSpine = new PIXI.spine.Spine(skinAsset.spineData);
+    skinSpine.x = app.screen.width / 2;
+    skinSpine.y = app.screen.height;
+    skinSpine.scale.set(0.75);
+    app.stage.addChild(skinSpine);
+
+    // Animación inicial
+    skinSpine.state.setAnimation(0, 'Idle', true);
+
+    // Opcional: cambia el cursor a mano en todo el div
+    container.style.cursor = 'pointer';
+
+    // Escucha el clic en todo el contenedor HTML
+    container.addEventListener('pointerdown', () => {
+        const animacion = Math.random() < 0.5 ? 'Attack' : 'Start';
+
+    skinSpine.state.setAnimation(0, animacion, false);
+        skinSpine.state.addAnimation(0, 'Idle', true, 0);
+    });
+}
+
+
 }).catch(error => {
     console.error('Error:', error);
 });
