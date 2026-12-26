@@ -1,4 +1,54 @@
+────────✦───────✦───────✦────────
+Bolivar Diagnosed
+cn-event-name-placeholder
+image-link-placeholder
+cn-date-placeholder
+brand-single
+◆【音律联觉】系列 - 曙光祝颂 - 圣聆初雪
+brand-multiple
+◆【珊瑚海岸】系列 - 悠然假日 HDm25 - 隐现
+◆【珊瑚海岸】系列 - 夏卉 FA098 - 莱伊
+◆【珊瑚海岸】系列 - 夏卉 FA240 - 陨星
+◆【珊瑚海岸】系列 - 悠然假日 HD59 - 卡达
+brand-rerun-multiple
+◆【珊瑚海岸】系列 - 夏卉 FA137 - 林
+◆【珊瑚海岸】系列 - 夏卉 FA075 - 焰影苇草
+◆【珊瑚海岸】系列 - 温差 RT.RX07 - 提丰
+◆【珊瑚海岸】系列 - 悠然假日 HD78 - 但书
+◆【珊瑚海岸】系列 - 灿阳朝露 SDm09 - 铅踝
+brand-rerun-multiple
+◆【0011/韵】系列 - 行梦侧畔 - 鸿雪
+◆【0011/韵】系列 - 与荷 - 蛇屠箱
+brand-rerun-multiple
+◆【时代】系列 - 注目深渊 - 乌尔比安
+◆【时代】系列 - 翻涌 - 海霓
+◆【时代】系列 - 搁浅 - 海沫
+brand-rerun-single
+◆【命途迭代】系列 - 趋光之暗 - 阿斯卡纶
+["BD-1", "BD-1 CM", "BD-2", "BD-2 CM", "BD-3", "BD-3 CM", "BD-4", "BD-4 CM", "BD-5", "BD-5 CM", "BD-6", "BD-6 CM", "BD-7", "BD-7 CM", "BD-8", "BD-8 CM", "BD-S-1", "BD-S-2"]
 
+────────✦───────✦───────✦────────
+Arknights x My Little Pony
+cn-event-name-placeholder
+image-link-placeholder
+cn-date-placeholder
+brand-multiple
+◆【CROSSOVER】系列 - 善良坚强之心 - 瑕光
+◆【CROSSOVER】系列 - 求知的魔法 - 林
+◆【CROSSOVER】系列 - 率直诚实之人 - 娜仁图亚
+
+────────✦───────✦───────✦────────
+Obliteration CCB#5
+cn-event-name-placeholder
+image-link-placeholder
+cn-date-placeholder
+brand-single
+◆【生命之地】系列 - 新地形 - 稀音
+brand-multiple-rerun
+◆【时代】系列 - 我即潮汐 - 歌蕾蒂娅
+◆【时代】系列 - 记叙 - 斥罪
+◆【时代】系列 - 赴宴 - 玫拉
+◆【时代】系列 - 层流 - 深巡
 ────────✦───────✦───────✦────────
 Leaves Chasing Fire rerun
 cn-event-name-placeholder
